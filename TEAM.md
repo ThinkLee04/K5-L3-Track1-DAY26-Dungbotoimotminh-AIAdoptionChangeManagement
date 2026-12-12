@@ -26,4 +26,4 @@ Phạm vi (§0–§1) cả nhóm chốt chung.
 
 - **Công việc đã làm:** Chia việc song song và dựng luồng PR cho nhóm; dựng khung dashboard/memo và đề xuất phạm vi §0–§1; soạn Khối B (§7: M1–M4, giao thức đo, sự cố S1) và luật quyết định (§8); viết decision memo; review PR #3 và chỉnh §2–§6 cho khớp §7–§8 khi nhóm trưởng vắng. Có dùng AI hỗ trợ, ghi ở cuối memo.
 - **Minh chứng:** PR #1 (scaffold), PR #2 (phạm vi), PR #4 (`report/dashboard-v2.md` §0, §7–§8 và `report/decision-memo.md`), review và commit chỉnh sửa trên PR #3.
-- **Điều đã học:** _TODO — tự viết._
+- **Điều đã học:** Cách tách riêng chỉ số chất lượng đầu ra AI thô (`M1`) khỏi chỉ số ở cấp workflow (`M2`–`M4`) và sự cố đã gửi khách (`S1`), đặt thứ tự ưu tiên `S1 > M1 > M2 > M4 > M3` cùng ngưỡng mẫu tối thiểu (≥ 30 ticket) để không bị đánh lừa bởi tốc độ hay tag sử dụng khi dữ liệu trái chiều hoặc chưa có baseline; đồng thời rút ra kinh nghiệm dựng bảng mã dùng chung và rà chéo PR để phần chẩn đoán, kiểm soát và luật quyết định khớp nhau trước khi chốt memo.
