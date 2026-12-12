@@ -19,7 +19,7 @@ Phạm vi (§0–§1) cả nhóm chốt chung.
 ### DinhLeThinh-2A202603953 (ThinkLee04)
 
 - **Công việc đã làm:** Nhóm trưởng quản lý fork và luồng PR nhóm; cùng chốt phạm vi §0–§1; hoàn thiện §2–§6 trong `report/dashboard-v2.md` gồm quét năm vùng, Khối A (chẩn đoán nguyên nhân gốc `A1`, `A2` và thiết kế can thiệp bằng Chuỗi kiểm soát tin cậy + Readiness Check và Mollick), bảng workflow AS-IS/TO-BE cho `W1`/`W2`, kiểm soát & bàn giao ở 3 thời điểm, và lộ trình triển khai 30–60–90 ngày; review phần Đo lường & Memo của thành viên còn lại.
-- **Minh chứng:** `report/dashboard-v2.md` (§2–§6 trên nhánh `feat/diagnosis-design`), PR scaffold (#1) và PR chốt phạm vi (#2) trên fork nhóm `Dungbotoimotminh`.
+- **Minh chứng:** `report/dashboard-v2.md` (§2–§6 trên nhánh `feat/diagnosis-design`, PR #3), review và merge PR #1, #2, và review PR #4 (`feat/metrics-decision`) trên fork nhóm `Dungbotoimotminh`.
 - **Điều đã học:** Cách phân biệt triệu chứng quan sát được với nguyên nhân gốc có căn cứ (và đánh dấu rõ phần chưa đo thay vì điền số giả), cách chọn đúng framework để thay đổi thiết kế thực tế (Chuỗi kiểm soát tin cậy, Mollick `Just Me / Delegated`) thay vì áp dụng dàn trải, và tầm quan trọng của cơ chế bàn giao/đường lui khi AI thiếu căn cứ hoặc trả sai.
 
 ### NguyenTheVan-TODO-MSSV (zannngyn)
