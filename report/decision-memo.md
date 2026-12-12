@@ -54,6 +54,6 @@ D = ngày bắt đầu chặng 0–30.
 ## Sử dụng AI
 
 - **Đã dùng:** Claude (Claude Code) để dựng khung dashboard/memo, gợi ý tình huống phạm vi, soạn nháp Khối B (§7), luật quyết định (§8) và memo này, rà chéo §2–§6 với §7–§8 và chỉnh các chỗ lệch (liên kết A#–M#, vai trò, ngưỡng mở rộng).
-- **Đã giữ / sửa:** _TODO — zannngyn ghi phần nào giữ nguyên, phần nào đã tự sửa._
-- **Kiểm lại bằng cách:** _TODO — zannngyn ghi đã đối chiếu những gì (ví dụ: lần từng dòng A# sang M# và §8; kiểm ngưỡng, mẫu số, đơn vị giữa dashboard và memo)._
+- **Đã giữ / sửa:** giữ tình huống phạm vi do AI gợi ý sau khi nhóm chốt; giữ cấu trúc §7–§8; sửa theo review chéo: thêm M4 để đo trực tiếp triệu chứng, tách lỗi trước/sau khi gửi khách, thống nhất thẩm quyền và SLA 24 giờ giữa §4–§5 và §7–§8. Phần §2–§6 do ThinkLee04 viết, chỉnh cho khớp qua PR #3.
+- **Kiểm lại bằng cách:** review chéo PR #3/#4 trên GitHub; lần từng dòng A1, A2 sang mã M ở §0, §3, §7 và luật §8; đối chiếu ngưỡng, kỳ đo, mẫu số tối thiểu và vai trò giữa §6, §8 và memo; merge thử hai nhánh trước khi gộp để chắc không mất nội dung.
 - Không có số liệu nào do AI tạo ra được trình bày như dữ liệu đo thật; mọi baseline đang là `Chưa đo`.
