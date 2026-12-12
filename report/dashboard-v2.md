@@ -18,6 +18,7 @@
 | M1 | Sản phẩm · tỷ lệ câu trả lời AI đúng chính sách hiện hành khi QA lấy mẫu | A1 |
 | M2 | Workflow · tỷ lệ ticket W1/W2 bị QA trả lại hoặc phải gửi phản hồi lần 2 | A1 |
 | M3 | Workflow · thời gian trung vị từ lúc nhận ticket W1 đến lúc gửi phản hồi đầu tiên | A2 |
+| M4 | Workflow · tỷ lệ ticket W1 phải hỏi trưởng ca khi soạn phản hồi | A1 |
 
 ## 1. Phạm vi
 
