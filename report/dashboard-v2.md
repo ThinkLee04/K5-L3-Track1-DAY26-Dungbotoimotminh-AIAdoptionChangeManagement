@@ -11,12 +11,12 @@
 
 | Mã | Ý nghĩa | Nối tới |
 |---|---|---|
-| W1 | Trả lời ticket hỏi chính sách đổi trả/hoàn tiền | M2, M3 |
+| W1 | Trả lời ticket hỏi chính sách đổi trả/hoàn tiền | M1, M2, M3, M4 |
 | W2 | Chuyển cấp ticket khiếu nại lên tuyến 2 | M2 |
-| A1 | Nguyên nhân gốc 1 _(ThinkLee04 chốt ở §3)_ | M1, M2 |
-| A2 | Nguyên nhân gốc 2 _(tuỳ chọn, ThinkLee04 chốt ở §3)_ | M3 |
+| A1 | Câu trả lời AI không truy được về điều khoản hiện hành (Tin cậy) | M1, M2, M4 |
+| A2 | Dùng AI chưa nhúng vào thao tác chuẩn W1/W2, chưa rõ ranh giới người–AI (Workflow) | M2, M3 |
 | M1 | Sản phẩm · tỷ lệ câu trả lời AI đúng chính sách hiện hành khi QA lấy mẫu | A1 |
-| M2 | Workflow · tỷ lệ ticket W1/W2 bị QA trả lại hoặc phải gửi phản hồi lần 2 | A1 |
+| M2 | Workflow · tỷ lệ ticket W1/W2 bị QA trả lại hoặc phải gửi phản hồi lần 2 | A1, A2 |
 | M3 | Workflow · thời gian trung vị từ lúc nhận ticket W1 đến lúc gửi phản hồi đầu tiên | A2 |
 | M4 | Workflow · tỷ lệ ticket W1 phải hỏi trưởng ca khi soạn phản hồi | A1 |
 
@@ -95,23 +95,27 @@
 
 | M# | Cấp | Định nghĩa | Công thức · đơn vị | Baseline | Target · ngưỡng | Dữ liệu đo · tần suất | Owner | Hành động khi xấu |
 |---|---|---|---|---|---|---|---|---|
-| M1 | Sản phẩm | Câu trả lời thô của trợ lý đúng điều khoản chính sách **hiện hành** và trích đúng mục tài liệu | Số câu trả lời QA chấm "Đạt" (đúng điều khoản **và** trích đúng mục **và** không viện dẫn điều khoản đã hết hiệu lực) / số câu trả lời được chấm · % | Chưa đo. QA chạy bộ 30 câu hỏi chính sách thường gặp (rút từ ticket W1 đã ẩn danh) vào trợ lý trong 14 ngày đầu; chấm theo phiếu 3 tiêu chí | **≥ 90%**. Cảnh báo 80–<90%. Dừng < 80% hai kỳ liên tiếp | Phiếu chấm QA trên bộ câu hỏi cố định + 30 câu trả lời thực tế lấy từ ticket có tag `dung-tro-ly` · hằng tuần | Trưởng nhóm QA | Phân loại lỗi theo nguyên nhân (tài liệu cũ / thiếu tài liệu / trợ lý suy diễn). Tài liệu cũ hoặc thiếu → Vận hành cập nhật bộ tài liệu trong 3 ngày làm việc. Suy diễn → thu hẹp phạm vi câu hỏi được dùng trợ lý, bắt buộc trích mục, chấm lại bộ 30 câu trước khi mở lại |
+| M1 | Sản phẩm | Câu trả lời thô của trợ lý đúng điều khoản chính sách **hiện hành** và trích đúng mục tài liệu | Số câu trả lời QA chấm "Đạt" (đúng điều khoản **và** trích đúng mục **và** không viện dẫn điều khoản đã hết hiệu lực) / số câu trả lời được chấm · % | Chưa đo. QA chạy bộ 30 câu hỏi chính sách thường gặp (rút từ ticket W1 đã ẩn danh) vào trợ lý trong 14 ngày đầu; chấm theo phiếu 3 tiêu chí | **≥ 90%**. Cảnh báo 80–<90%. Dừng < 80% hai kỳ liên tiếp | Phiếu chấm QA trên bộ câu hỏi cố định + 30 câu trả lời thực tế lấy từ ticket có tag `dung-tro-ly` · hằng tuần | Trưởng nhóm QA | Phân loại lỗi theo nguyên nhân (tài liệu cũ / thiếu tài liệu / trợ lý suy diễn). Tài liệu cũ hoặc thiếu → Phòng Vận hành cập nhật bộ tài liệu trong 24 giờ (cùng SLA ở §5). Suy diễn → thu hẹp phạm vi câu hỏi được dùng trợ lý, bắt buộc trích mục, chấm lại bộ 30 câu trước khi mở lại |
 | M2 | Workflow | Ticket phải làm lại sau khi đã xử lý | W1: số ticket bị QA trả lại hoặc phải gửi phản hồi lần 2 do sai/thiếu / số ticket W1 trong mẫu QA. W2: số ticket tuyến 2 phải hỏi lại tuyến 1 / số ticket W2 chuyển cấp · % · báo cáo **riêng** W1 và W2 | Chưa đo. QA lấy từ mẫu tuần của 14 ngày đầu, cùng quy tắc chọn mẫu với kỳ pilot | Giảm **≥ 30%** tương đối so với baseline tại mốc 60 ngày. Cảnh báo nếu giảm < 15%. Xấu nếu **tăng** so với baseline | Kết quả QA + trạng thái mở lại/hỏi lại trên helpdesk · hằng tuần | Trưởng nhóm QA | Xem 10 ticket làm lại gần nhất, tách lỗi do câu trả lời AI hay do bước kiểm của người. Lỗi AI → xử lý như M1. Lỗi kiểm → trưởng ca kèm cặp tại ca và bổ sung checklist duyệt. W2 tăng → bắt buộc mẫu tóm tắt chuyển cấp |
 | M3 | Workflow | Tốc độ phản hồi đầu tiên cho ticket W1 | **Trung vị** thời gian từ lúc ticket vào hàng đợi tuyến 1 đến lúc gửi phản hồi đầu tiên cho khách, chỉ tính giờ làm việc · phút. Theo dõi thêm P90 để không bỏ sót ca kéo dài | Chưa đo. Xuất từ helpdesk cho toàn bộ ticket W1 hợp lệ trong 14 ngày đầu | Giảm **≥ 20%** so với baseline tại mốc 90 ngày. Xấu nếu tăng > 10% | Mốc thời gian trên helpdesk (tạo ticket, phản hồi đầu tiên) · 2 tuần/lần | Trưởng ca CSKH | Kiểm tra bước nào kéo dài (tra cứu, chờ trưởng ca, chờ duyệt). Nếu tăng do bước kiểm mới thì giữ bước kiểm, rút gọn checklist; **không** bỏ kiểm để lấy tốc độ |
 | M4 | Workflow | Mức phụ thuộc vào trưởng ca khi soạn phản hồi W1 (đo trực tiếp triệu chứng) | Số ticket W1 có tag `hoi-truong-ca` / số ticket W1 hợp lệ trong kỳ · % | Chưa đo. Trưởng ca gắn tag trong 14 ngày đầu; đối chiếu thêm ghi chú nội bộ chứa "đã hỏi trưởng ca" để kiểm độ đầy đủ của tag | Giảm **≥ 50%** tương đối tại mốc 60 ngày. Cảnh báo nếu giảm < 25% | Tag và ghi chú nội bộ trên helpdesk · 2 tuần/lần | Trưởng ca CSKH | Phỏng vấn ngắn 3–5 nhân viên còn hỏi nhiều nhất: không tin câu trả lời, không biết cách hỏi, hay trợ lý thiếu nội dung. Không tin → xem M1 và hiển thị trích mục; không biết cách → hướng dẫn tại ca; thiếu nội dung → Vận hành bổ sung tài liệu |
 
-**Sự cố rủi ro S1** (theo dõi riêng, không gộp vào M#): một phản hồi **đã gửi khách** cam kết đổi trả/hoàn tiền trái chính sách hiện hành do làm theo câu trả lời của trợ lý. Ai phát hiện (QA, trưởng ca, tuyến 2) ghi ngay vào sổ sự cố kèm mã ticket nội bộ; Trưởng nhóm QA xác nhận trong 1 ngày làm việc.
+**Sự cố rủi ro S1** (theo dõi riêng, không gộp vào M#): một phản hồi **đã gửi khách** cam kết đổi trả/hoàn tiền trái chính sách hiện hành do làm theo câu trả lời của trợ lý. Ai phát hiện (QA, trưởng ca, tuyến 2) gắn tag `ai-policy-error` trên ticket và ghi vào sổ sự cố kèm mã ticket nội bộ; Trưởng nhóm QA xác nhận trong 1 ngày làm việc.
 
 ## 8. Mốc quyết định Tiếp tục / Sửa / Dừng
 
 Xét theo **thứ tự ưu tiên từ trên xuống**: gặp điều kiện của dòng nào trước thì áp dụng dòng đó. Mốc quyết định chính tại ngày 30, 60, 90 của lộ trình (§6); riêng dòng Dừng kích hoạt **bất cứ lúc nào**.
 
+**Phân tầng lỗi:** lỗi bị chặn *trước khi gửi khách* xử lý cục bộ theo §5 (tắt AI cho nhóm câu hỏi bị lỗi, mức Sửa). Chỉ lỗi *đã gửi khách* (S1) mới tính vào dòng Dừng.
+
+**Thẩm quyền:** Trưởng nhóm CSKH quyết định tắt, giữ hay mở rộng; Trưởng ca vận hành luồng hằng ngày; Trưởng nhóm QA giữ số đo M1, M2 và sổ sự cố; Phòng Vận hành giữ bộ tài liệu chính sách.
+
 | Ưu tiên | Quyết định | Điều kiện kích hoạt (M# / sự cố) | Kỳ đo | Hành động | Người thực hiện | Kiểm lại |
 |---|---|---|---|---|---|---|
-| 1 | Dừng | Có ≥ 2 sự cố S1 trong cùng một tuần, **hoặc** 1 sự cố S1 do tài liệu hết hiệu lực vẫn còn trong trợ lý, **hoặc** M1 < 80% hai kỳ liên tiếp | Theo sự cố (ngay khi xác nhận); M1 hằng tuần | Tắt trợ lý cho W1 và W2; quay về tra tài liệu chính sách, câu hỏi khó do trưởng ca duyệt. Rà các ticket đã gửi trong 7 ngày gần nhất có tag `dung-tro-ly` để sửa phản hồi sai. Vận hành rà toàn bộ bộ tài liệu đã nạp | Trưởng ca CSKH tắt luồng; Trưởng nhóm QA rà ticket; Vận hành rà tài liệu | Chỉ thử lại khi bộ 30 câu chấm lại đạt M1 ≥ 90% và nguyên nhân sự cố đã được đóng; thử lại ở phạm vi W1 trước |
+| 1 | Dừng | Có ≥ 2 sự cố S1 trong cùng một tuần, **hoặc** 1 sự cố S1 do tài liệu hết hiệu lực vẫn còn trong trợ lý, **hoặc** M1 < 80% hai kỳ liên tiếp | Theo sự cố (ngay khi xác nhận); M1 hằng tuần | Tắt trợ lý cho W1 và W2; quay về tra tài liệu chính sách, câu hỏi khó do trưởng ca duyệt. Rà các ticket đã gửi trong 7 ngày gần nhất có tag `dung-tro-ly` để sửa phản hồi sai. Vận hành rà toàn bộ bộ tài liệu đã nạp | Trưởng nhóm CSKH quyết định tắt, Trưởng ca thực hiện; Trưởng nhóm QA rà ticket; Phòng Vận hành rà tài liệu | Chỉ thử lại khi bộ 30 câu chấm lại đạt M1 ≥ 90% và nguyên nhân sự cố đã được đóng; thử lại ở phạm vi W1 trước |
 | 2 | Sửa | M1 < 90% nhưng chưa tới điều kiện Dừng; **hoặc** tại mốc 60 ngày M2 giảm < 15% hoặc M4 giảm < 25%; **hoặc** M3 tăng > 10% trong khi M1 đạt; **hoặc** kỳ đo `Chưa đủ mẫu` | M1, M2 hằng tuần; M3, M4 2 tuần/lần; chốt tại mốc 30/60 | Giữ pilot ở phạm vi hiện tại, không mở rộng. Làm hành động "khi xấu" của chỉ số bị kích hoạt (cột cuối §7). Chưa đủ mẫu → kéo dài kỳ đo thêm 2 tuần | Owner của chỉ số bị kích hoạt | Đo lại sau 2 tuần. Sau 2 lần Sửa liên tiếp cùng một chỉ số mà không cải thiện → chuyển xét Dừng ở phạm vi workflow đó |
-| 3 | Tiếp tục (trong pilot) | M1 ≥ 90% hai kỳ liên tiếp, **và** không có S1 trong kỳ, **và** M2 không tăng so với baseline | Hằng tuần; chốt tại mốc 30/60 | Giữ luồng TO-BE, tiếp tục đo đủ M1–M4 | Trưởng ca CSKH | Xét lại tại mốc kế tiếp |
-| 4 | Tiếp tục (mở rộng) | Tại mốc 90 ngày: điều kiện dòng 3 giữ suốt 4 tuần gần nhất, **và** M2 giảm ≥ 30%, M4 giảm ≥ 50%, M3 không tăng; **và** có người được giao vận hành bộ tài liệu chính sách | Chốt tại mốc 90 | Đề xuất mở rộng sang nhóm ticket/ca khác, giữ nguyên giao thức đo và sổ sự cố | Trưởng ca CSKH đề xuất; quản lý CSKH duyệt | Đo lại M1–M4 sau 30 ngày mở rộng |
+| 3 | Tiếp tục (trong pilot) | M1 ≥ 90% hai kỳ liên tiếp, **và** không có S1 trong kỳ, **và** M2 không tăng so với baseline | Hằng tuần; chốt tại mốc 30/60 | Giữ luồng TO-BE, tiếp tục đo đủ M1–M4 | Trưởng ca vận hành; Trưởng nhóm CSKH chốt tại mốc | Xét lại tại mốc kế tiếp |
+| 4 | Tiếp tục (mở rộng) | Tại mốc 90 ngày: điều kiện dòng 3 giữ suốt 4 tuần gần nhất, **và** M2 giảm ≥ 30%, M4 giảm ≥ 50%, M3 không tăng; **và** có người được giao vận hành bộ tài liệu chính sách | Chốt tại mốc 90 | Đề xuất mở rộng sang nhóm ticket/ca khác, giữ nguyên giao thức đo và sổ sự cố | Trưởng nhóm CSKH quyết định, sau khi Phòng Vận hành và QA xác nhận đủ năng lực duy trì | Đo lại M1–M4 sau 30 ngày mở rộng |
 
 **Khi chỉ số trái chiều:** thứ tự ưu tiên là **S1 > M1 > M2 > M4 > M3**. Chất lượng và rủi ro luôn thắng tốc độ và mức sử dụng:
 

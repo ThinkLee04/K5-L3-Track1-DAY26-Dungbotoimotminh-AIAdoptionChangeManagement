@@ -24,6 +24,6 @@ Phạm vi (§0–§1) cả nhóm chốt chung.
 
 ### NguyenTheVan-TODO-MSSV (zannngyn)
 
-- **Công việc đã làm:** …
-- **Minh chứng:** …
-- **Điều đã học:** …
+- **Công việc đã làm:** Chia việc song song và dựng luồng PR cho nhóm; dựng khung dashboard/memo và đề xuất phạm vi §0–§1; soạn Khối B (§7: M1–M4, giao thức đo, sự cố S1) và luật quyết định (§8); viết decision memo; review PR #3 và chỉnh §2–§6 cho khớp §7–§8 khi nhóm trưởng vắng. Có dùng AI hỗ trợ, ghi ở cuối memo.
+- **Minh chứng:** PR #1 (scaffold), PR #2 (phạm vi), PR #4 (`report/dashboard-v2.md` §0, §7–§8 và `report/decision-memo.md`), review và commit chỉnh sửa trên PR #3.
+- **Điều đã học:** _TODO — tự viết._
